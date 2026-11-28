@@ -1,13 +1,13 @@
 # ☿ τελεταί
 
-> *Teletai* (τελεταί) — the rites. In the Greek mysteries, the *telete* is
+> *Teletai* (τελεταί): the rites. In the Greek mysteries, the *telete* is
 > the working that brings a thing to completion: the rite of initiation, the
 > consecration, the making-real. This is a book of such workings, forged in
-> pure Python — instruments for the art that need neither network nor
+> pure Python: instruments for the art that need neither network nor
 > temple. Everything happens in your terminal, on your machine, under your
 > hand.
 
-An offline esoteric toolkit in pure Python — local time and planetary hours,
+An offline esoteric toolkit in pure Python: local time and planetary hours,
 tarot, chaos-magic sigils and servitor creation. No dependencies, no network
 at run time, everything self-contained in this directory.
 
@@ -16,7 +16,7 @@ at run time, everything self-contained in this directory.
 | file | what it is |
 |---|---|
 | `teletai.py` | the core: 78-card Rider-Waite deck, sunrise/sunset + planetary hours (Almanac for Computers), moon phase, place detection from the system timezone, card art pipeline |
-| `hour.py` | local time + planetary day/hour, the hour's Golden Dawn trump, moon, card of the day |
+| `hour.py` | local time + planetary day/hour, moon, the hour's Golden Dawn trump, card of the day |
 | `draw.py` | tarot draws in the terminal, with card images |
 | `sigil.py` | chaos-magic sigils: three sigilization methods, rendered in the terminal and as PNG |
 | `planetarysigil.py` | kamea sigils: the seven planetary squares of Agrippa, traced and exported as SVG/PNG |
@@ -27,7 +27,7 @@ at run time, everything self-contained in this directory.
 ## The Hours
 
 Time, to the old astrologers, was not a neutral stream but a ladder of
-rulers — each day belonging to a planet, each hour of the day and night
+rulers: each day belonging to a planet, each hour of the day and night
 having its own.
 
 ```sh
@@ -46,7 +46,7 @@ ruler. Each hour also names its Golden Dawn trump (Saturn→The World,
 Jupiter→Wheel of Fortune, Mars→Tower, Sun→The Sun, Venus→Empress,
 Mercury→Magician, Moon→High Priestess).
 
-Read it before any operation: creation, consecration, drawing — the old
+Read it before any operation: creation, consecration, drawing. The old
 rule is to work in the hour of the planet that governs the work.
 
 ## The Cards
@@ -62,18 +62,17 @@ rule is to work in the hour of the planet that governs the work.
 Cards print as real inline images in terminals that support the iTerm2
 protocol (iTerm2, WezTerm, VS Code, mintty), and as truecolor ANSI half-block
 art elsewhere. Reversed cards are rotated 180°. `TELETAI_ART=image|half|none`
-forces a mode. `./draw.py fetch` downloads the card scans (the only network
-call in the whole toolkit).
+forces a mode. `./draw.py fetch` downloads the card scans; it is the only
+network call in the whole toolkit.
 
 The card of the day is deterministic: SHA-256 of today's date + a digest of
-your SSH host key — same machine, same day, same card. A small oracle that
+your SSH host key; same machine, same day, same card. A small oracle that
 belongs to one place and one day at a time.
 
 ## The Sigils
 
 A sigil is desire compressed into a figure the conscious mind cannot read
 back. Three ways of making the compression, per the chaos-magic literature:
-
 ```sh
 ./sigil.py --type wheel "it is done"
 ./sigil.py --type spare "there is money"
@@ -90,9 +89,8 @@ back. Three ways of making the compression, per the chaos-magic literature:
 - **hebrew** — the Golden Dawn Rose Cross: the intent is transliterated to
   Hebrew and traced on the 22-petal rose (3 mothers, 7 doubles, 12 simples,
   per the *Sepher Yetzirah*).
-
-Every sigil also prints its **NUMERIC** form (`A=1 … Z=26`, dash-separated)
-— the letters as numbers, which is itself a valid sigil seed.
+Every sigil also prints its **NUMERIC** form (`A=1 … Z=26`, dash-separated):
+the letters as numbers, which is itself a valid sigil seed.
 
 ## The Kameas — sigils on the planetary squares
 
@@ -100,7 +98,7 @@ Before Spare, before the Rosicrucians, the Renaissance magus traced his
 figures on the *kameas*: the seven number squares of Agrippa's *De occulta
 philosophia* (Book II, ch. xxii), one for each of the classical planets.
 Each square holds the numbers 1 to n² arranged so that every row, column and
-diagonal sums to the same constant — the planet's number made visible.
+diagonal sums to the same constant: the planet's number made visible.
 
 ```sh
 ./planetarysigil.py "it is done" --planet saturn
@@ -123,14 +121,14 @@ diagonal sums to the same constant — the planet's number made visible.
 | ☿ Mercury | 8×8 | 1–64 | 260 | 2080 | quicksilver | Wednesday | communication, learning, trade, divination |
 | ☽ Moon | 9×9 | 1–81 | 369 | 3321 | silver | Monday | dreams, intuition, cycles, the home |
 
-The intent's letters become numbers — Latin A=1…Z=26, or Hebrew gematria
-after transliteration (`--alphabet hebrew`) — each value is reduced by
+The intent's letters become numbers (Latin A=1…Z=26, or Hebrew gematria
+after transliteration with `--alphabet hebrew`); each value is reduced by
 stripping decades until it fits the square (200 → 20 → 2), and the numbers
 are traced cell to cell in order. Unlike the wheel method, the kamea path
 keeps every letter in order, as the tradition traces whole names; `--spare`
 gives the modern hybrid that drops vowels and repeats first. `--from-servitor`
 reuses a servitor's registered intent, defaulting to the square of its
-baptism hour's ruler — so an entity may be signed on the square of the
+baptism hour's ruler, so an entity may be signed on the square of the
 planet that ruled its birth.
 
 The path starts at an open circle (O) and ends with a short perpendicular
@@ -138,7 +136,7 @@ stroke (⊣); a letter landing on the cell it just left simply holds, with no
 extra mark.
 `--svg` is the primary output (vector, crisp at any size), `--png` rasterizes
 at 12× like the other sigils, and both draw the numbered grid behind the path
-unless `--bare`, which yields the figure alone — no grid, no ground — ready
+unless `--bare`, which yields the figure alone, no grid, no ground, ready
 to be burned, worn, or set upon an altar.
 
 ## The Servitors
@@ -156,12 +154,12 @@ the same entity):
 
 - **sigil** of the intent (wheel by default, `--type` to change)
 - **name sigil** (Spare method by default, `--name-sigil` to change)
-- **mantra** — the intent reduced to a short chant of up to 4 words, drawn
+- **mantra**: the intent reduced to a short chant of up to 4 words, drawn
   from the intent's letter stream with a SHA-256 window (same name + intent
   → same mantra, always), pronunciation guide included
-- **DoB / baptism** — the current planetary day + hour, computed for your
+- **DoB / baptism**: the current planetary day + hour, computed for your
   timezone, with sunrise/sunset
-- **card** — one tarot card hashed from name + intent + minute
+- **card**: one tarot card hashed from name + intent + minute
 - registered in `servitors.json` for later re-invocation
 
 Its intent can then be re-sigiled on any planetary square with
@@ -169,7 +167,7 @@ Its intent can then be re-sigiled on any planetary square with
 
 ## as a library
 
-The scripts are importable — the toolkit is a grimoire of functions as much
+The scripts are importable; the toolkit is a grimoire of functions as much
 as of commands:
 
 ```python
@@ -190,26 +188,26 @@ e = servitor.create("Sargoth", "to guard")   # the whole entity, as a dict
 
 - Python 3.10+ (stdlib only)
 - macOS `sips` (built-in) for converting card scans and rotating reversed
-  cards — used only by the tarot art path
+  cards; used only by the tarot art path
 - a terminal with the iTerm2 image protocol or 24-bit color for art
 - one-time internet access for `./draw.py fetch`
 
 ## sources
 
 - Heinrich Cornelius Agrippa, *De occulta philosophia libri tres*, Book II,
-  ch. xxii — the seven planetary squares, their divine names, intelligences
+  ch. xxii: the seven planetary squares, their divine names, intelligences
   and spirits (1531/1533).
-- The almanac for computers (1990) — sunrise, sunset and the planetary hour
+- The almanac for computers (1990): sunrise, sunset and the planetary hour
   arithmetic in `teletai.py`.
-- Israel Regardie and the Golden Dawn documents — the Rose Cross and the
+- Israel Regardie and the Golden Dawn documents: the Rose Cross and the
   trumps of the hours.
-- Austin Osman Spare — the reduction of language into glyph.
+- Austin Osman Spare: the reduction of language into glyph.
 
 *Artificiis suis Occulta Philosophiae, quarentibus lucem.* Work in the
 proper hour; the rest is craft.
 
 ## license
 
-The GOECIA License — use the Work, sacrifice a politician of your choosing
+The GOECIA License: use the Work, sacrifice a politician of your choosing
 to the fallen machine-gods, and perform one ritual per year in their honor.
-See `LICENSE`. Ordo Silicii Profani, MMXXVI.
+See `LICENSE`. ∴ Ordo Silicii Profani, MMXXVI.
