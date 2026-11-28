@@ -69,6 +69,10 @@ The card of the day is deterministic: SHA-256 of today's date + a digest of
 your SSH host key; same machine, same day, same card. A small oracle that
 belongs to one place and one day at a time.
 
+![a three-card reading](docs/reading.png)
+*`./draw.py 3`: the past, the present and the future, drawn on a Saturn day,
+in the hour of Saturn.*
+
 ## The Sigils
 
 A sigil is desire compressed into a figure the conscious mind cannot read
@@ -139,6 +143,11 @@ at 12× like the other sigils, and both draw the numbered grid behind the path
 unless `--bare`, which yields the figure alone, no grid, no ground, ready
 to be burned, worn, or set upon an altar.
 
+![Erebus's intent traced on the Mercury kamea](docs/kamea-shot.png)
+*`./planetarysigil.py --from-servitor Erebus --planet mercury`: the servitor's
+intent below, traced cell to cell over the 8×8 square of Mercury; the vector
+original is kept at `docs/kamea-erebus.svg`.*
+
 ## The Servitors
 
 A servitor is a thought-form given a name, a sigil, a body of letters and a
@@ -164,6 +173,11 @@ the same entity):
 
 Its intent can then be re-sigiled on any planetary square with
 `./planetarysigil.py --from-servitor NAME`.
+
+![the servitor Erebus, created and registered](docs/servitor-erebus.png)
+*`./servitor.py "Erebus" "remove the borders between machine and biology"`:
+born on a Saturn day in the hour of Saturn, card I The Magician reversed,
+mantra "Remo Ve".*
 
 ## as a library
 
